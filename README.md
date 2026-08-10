@@ -2,7 +2,7 @@ README.md
 
 # Promiedos
 
-API-Rest en la cual se puede simular un torneo de futbol, agregando equipos, jugadores, partidos, cada uno con sus respectivos datos y pudiendo ver en la sección de Tabla de Posiciones como le esta yendo a cada uno de los equipos hasta el momento (Pts, PJ,PG,PE,PP,GF,GF,DG).
+API-Rest en la cual se puede simular un torneo de futbol, agregando equipos, jugadores, partidos, cada uno con sus respectivos datos y pudiendo ver en la sección de Tabla de Posiciones como le esta yendo a cada uno de los equipos hasta el momento (Pts, PJ,PG,PE,PP,GF,GC,DG).
 
 ## Stack
 Para el desarrollo del mismo utilice Java/Spring boot para el Back-End, y Angular para el Front-End.
