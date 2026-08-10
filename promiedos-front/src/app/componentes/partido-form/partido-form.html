@@ -1,0 +1,51 @@
+<div class="form-wrapper">
+  <h2>{{ id ? 'Editar Partido' : 'Nuevo Partido' }}</h2>
+
+  <form #miFormulario="ngForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="equipoLocal">Equipo Local</label>
+      <select id="equipoLocal" [(ngModel)]="partido.equipoLocal" name="equipoLocal" [compareWith]="compareWith" required>
+        @for (equipo of equipos; track equipo.idEquipo) {
+          <option [ngValue]="equipo">{{ equipo.nombreEquipo }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="equipoVisitante">Equipo Visitante</label>
+      <select id="equipoVisitante" [(ngModel)]="partido.equipoVisitante" name="equipoVisitante" [compareWith]="compareWith" required>
+        @for (equipo of equipos; track equipo.idEquipo) {
+          <option [ngValue]="equipo">{{ equipo.nombreEquipo }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="fecha">Fecha</label>
+      <input id="fecha" type="date" [(ngModel)]="partido.fecha" name="fecha" required>
+    </div>
+
+    <div class="form-group">
+      <label for="golesLocal">Goles Local</label>
+      <input id="golesLocal" type="number" min="0" [(ngModel)]="partido.golesLocal" name="golesLocal">
+    </div>
+
+    <div class="form-group">
+      <label for="golesVisitante">Goles Visitante</label>
+      <input id="golesVisitante" type="number" min="0" [(ngModel)]="partido.golesVisitante" name="golesVisitante">
+    </div>
+
+    <div class="form-group">
+      <label for="estadoPartido">Estado del Partido</label>
+      <select id="estadoPartido" [(ngModel)]="partido.estadoPartido" name="estadoPartido" required>
+        <option value="PENDIENTE">Pendiente</option>
+        <option value="JUGADO">Jugado</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-success btn-sm" [disabled]="miFormulario.invalid">{{ id ? 'Actualizar' : 'Guardar' }}</button>
+      <button type="button" (click)="router.navigate(['/partidos'])" class="btn btn-danger btn-sm">Cancelar</button>
+    </div>
+  </form>
+</div>

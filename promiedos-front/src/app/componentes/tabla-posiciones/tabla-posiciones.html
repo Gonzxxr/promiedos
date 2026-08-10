@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Tabla de posiciones</h2>
+  </div>
+
+  @if (cargando) {
+    <div class="text-center py-4">Cargando tabla...</div>
+  } @else if (posiciones.length === 0) {
+    <div class="alert alert-info">No hay datos disponibles para mostrar.</div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Equipo</th>
+            <th>Pts</th>
+            <th>PJ</th>
+            <th>PG</th>
+            <th>PE</th>
+            <th>PP</th>
+            <th>GF</th>
+            <th>GC</th>
+            <th>DG</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of posiciones; track item.nombreEquipo) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <td>{{ item.nombreEquipo }}</td>
+              <td>{{ item.puntos }}</td>
+              <td>{{ item.partidosJugados }}</td>
+              <td>{{ item.partidosGanados }}</td>
+              <td>{{ item.partidosEmpatados }}</td>
+              <td>{{ item.partidosPerdidos }}</td>
+              <td>{{ item.golesAFavor }}</td>
+              <td>{{ item.golesEnContra }}</td>
+              <td>{{ item.diferenciaDeGoles }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

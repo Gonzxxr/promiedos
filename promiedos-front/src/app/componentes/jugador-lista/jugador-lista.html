@@ -1,0 +1,32 @@
+<table class="table text-center">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Nombre</th>
+      <th scope="col">Apellido</th>
+      <th scope="col">Posición</th>
+      <th scope="col">Dorsal</th>
+      <th scope="col">Equipo</th>
+      <th scope="col">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (jugador of jugadores; track jugador.idJugador) {
+      <tr>
+        <td>{{ jugador.idJugador }}</td>
+        <td>{{ jugador.nombreJugador }}</td>
+        <td>{{ jugador.apellidoJugador }}</td>
+        <td>{{ jugador.posicion }}</td>
+        <td>{{ jugador.dorsal }}</td>
+        <td>{{ jugador.equipo.nombreEquipo }}</td>
+        <td>
+          <button class="text-center btn btn-success btn-sm me-2" (click)="router.navigate(['/jugadores/editar', jugador.idJugador])">Editar</button>
+          <button class="text-center btn btn-danger btn-sm me-2" (click)="eliminarJugadores(jugador.idJugador)">Eliminar</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+<div class="text-center">
+    <button (click)="router.navigate(['/jugadores/nuevo'])" class="text-center btn-success btn btn-sm me-2">Nuevo Jugador</button>
+</div>

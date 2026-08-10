@@ -1,0 +1,20 @@
+<div class="form-wrapper">
+  <h2>{{ id ? 'Editar Equipo' : 'Nuevo Equipo' }}</h2>
+
+  <form #miFormulario="ngForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="nombreEquipo">Nombre del Equipo</label>
+      <input id="nombreEquipo" type="text" [(ngModel)]="equipo.nombreEquipo" name="nombreEquipo" required>
+    </div>
+
+    <div class="form-group">
+      <label for="ciudadEquipo">Ciudad del Equipo</label>
+      <input id="ciudadEquipo" type="text" [(ngModel)]="equipo.ciudadEquipo" name="ciudadEquipo" required>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-success btn-sm" [disabled]="miFormulario.invalid">{{ id ? 'Actualizar' : 'Guardar' }}</button>
+      <button type="button" (click)="router.navigate(['/equipos'])" class="btn btn-danger btn-sm">Cancelar</button>
+    </div>
+  </form>
+</div>
