@@ -1,4 +1,7 @@
-README.md
+> Proyecto personal desarrollado con fines educativos/portfolio, 
+> inspirado en la idea de sitios de estadísticas de fútbol como Promiedos. 
+> Sin afiliación con el sitio o la marca original.
+
 
 # Promiedos
 
